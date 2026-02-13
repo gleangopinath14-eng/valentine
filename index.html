@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prasha 💜</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  background:linear-gradient(135deg,#E6E6FA,#d8c8ff);
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Card */
+.container{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  width:90%;
+  max-width:420px;
+  z-index:2;
+}
+
+h1{ color:#6a5acd; }
+
+/* Buttons row */
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:10px;
+}
+
+button{
+  padding:14px 22px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:white;
+  font-weight:bold;
+}
+
+#yes{ background:#ff4d6d; }
+
+#no{
+  background:#6a5acd;
+}
+
+/* Photo */
+#photo{
+  display:none;
+  margin-top:15px;
+}
+
+#photo img{
+  width:100%;
+  max-width:320px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 6s linear forwards;
+  opacity:.9;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{ transform:translateY(0) scale(1); opacity:1; }
+  to{ transform:translateY(-110vh) scale(1.4); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine, Prasha? 💜</h1>
+
+  <div class="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div id="photo">
+    <img src="proposal.jpeg">
+    <h2>She said YES 💍💜</h2>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating hearts
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  const hearts=["💜","💖","💕","💗","💘"];
+  h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+16)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+
+// NO button escape
+const noBtn=document.getElementById("no");
+let escaped=false;
+
+function moveNo(e){
+  e.preventDefault();
+  if(!escaped){
+    // switch to fixed after first try
+    noBtn.style.position="fixed";
+    escaped=true;
+  }
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-60);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("touchstart",moveNo,{passive:false});
+noBtn.addEventListener("mouseover",moveNo);
+
+// YES click
+document.getElementById("yes").onclick=function(){
+  document.getElementById("photo").style.display="block";
+  noBtn.style.display="none";
+  document.getElementById("music").play();
+};
+</script>
+
+</body>
+</html>
